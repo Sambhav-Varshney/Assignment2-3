@@ -1,0 +1,105 @@
+/* --- Basic Setup & Google Font --- */
+*{
+    background-color: crimson;
+}
+* {
+    box-sizing: content-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f4f4; /* Light background */
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* --- Gallery Container (Using CSS Grid) --- */
+.gallery-container {
+    display: grid;
+    gap: 20px;
+    /* Mobile First: 1 column by default */
+    grid-template-columns: 1fr;
+}
+
+/* --- Gallery Card Styling --- */
+.gallery-card {
+    position: relative; /* Needed for positioning the overlay */
+    overflow: hidden; /* Hides the part of the image that zooms out */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* Card shadow effect */
+    background-color: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* --- Image Styling & Zoom Effect --- */
+.gallery-card img {
+    width: 100%;
+    height: auto;
+    display: block; /* Removes bottom space under the image */
+    transition: transform 0.4s ease-in-out; /* Smooth zoom transition */
+}
+
+.gallery-card:hover img {
+    transform: scale(1.1); /* Slight zoom-in on hover */
+}
+
+/* --- Overlay Effect --- */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Dark overlay */
+    color: #fff;
+    
+    /* Center the text inside the overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.4s ease-in-out; /* Smooth fade-in transition */
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
+.gallery-card:hover .overlay {
+    opacity: 1; /* Show overlay on hover */
+}
+
+/* --- Caption Styling --- */
+.caption {
+    padding: 15px;
+    text-align: center;
+    font-weight: 500;
+    color: #555;
+}
+
+
+/* --- Responsive Layout using Media Queries --- */
+
+/* Tablet: 2 columns (768px to 991px) */
+@media (min-width: 768px) {
+    .gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop: 3 columns (992px and up) */
+@media (min-width: 992px) {
+    .gallery-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
